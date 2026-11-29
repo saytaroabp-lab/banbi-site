@@ -339,3 +339,18 @@ img{display:block;max-width:100%;}
 .bcal-main .bcal-today.is-closed{color:var(--green);}
 .bcal-foot{justify-content:flex-start;}
 @media(max-width:460px){.bcal-main .bcal-today{gap:10px;padding:9px 16px 9px 13px;}.bt-label{font-size:18px;}.bt-sub{font-size:12px;padding-left:10px;}}
+
+/* calendar: one month + ← → */
+@media(min-width:921px){.bcal-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);}}
+.bcal-main{max-width:620px;width:100%;justify-self:end;}
+.bc-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;}
+.bc-head .bc-title{margin-bottom:0;}
+.bc-head .bc-m{font-size:34px;}
+.bc-nav{display:flex;gap:8px;}
+.bc-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--green);background:none;color:var(--green);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s;}
+.bc-btn:hover:not(:disabled){background:var(--green);color:#fff;}
+.bc-btn:disabled{opacity:.3;cursor:default;}
+.bc-grid{gap:8px 6px;}
+.bc-d{max-width:52px;font-size:16px;}
+@media(max-width:920px){.bcal-main{justify-self:stretch;max-width:none;}}
+@media(max-width:620px){.bc-head .bc-m{font-size:28px;}.bc-d{font-size:14px;}}

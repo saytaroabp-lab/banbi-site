@@ -75,36 +75,44 @@ const HOLIDAYS = [
       cells += '<span class="' + cls + '" aria-label="' + esc(label) + '"' + (s.note ? ' title="' + esc(s.note) + '"' : '') + '>' + d + '</span>';
       if (s.special) notes.push('<li><b>' + (m + 1) + '/' + d + ' ' + WEEK_EN[wd] + '</b>' + esc(s.note) + '</li>');
     }
-    return '<div class="bc-month" data-ym="' + y + '-' + m + '">' +
-      '<p class="bc-title"><span class="bc-m">' + MONTHS[m] + '</span><span class="bc-y">' + y + '</span></p>' +
-      '<div class="bc-grid" role="grid">' +
+    return '<div class="bc-grid">' +
       WEEK_EN.map(function (w, i) { return '<span class="bc-w' + (i === 0 ? ' is-sun' : '') + (i === 6 ? ' is-sat' : '') + '">' + w + '</span>'; }).join('') +
       cells + '</div>' +
-      (notes.length ? '<ul class="bc-notes">' + notes.join('') + '</ul>' : '') +
-      '</div>';
+      (notes.length ? '<ul class="bc-notes">' + notes.join('') + '</ul>' : '');
   }
 
   var now = new Date();
   var today = key(now.getFullYear(), now.getMonth(), now.getDate());
   var y1 = now.getFullYear(), m1 = now.getMonth();
-  var y2 = m1 === 11 ? y1 + 1 : y1, m2 = (m1 + 1) % 12;
+  var MAX_AHEAD = 2;   // 何か月先まで送れるか（今月＋2か月）
+  var offset = 0;
 
   root.innerHTML =
-    '<div class="bc-tabs" role="tablist">' +
-      '<button type="button" class="bc-tab is-active" role="tab" aria-selected="true" data-i="0">' + MON_EN[m1] + '</button>' +
-      '<button type="button" class="bc-tab" role="tab" aria-selected="false" data-i="1">' + MON_EN[m2] + '</button>' +
+    '<div class="bc-head">' +
+      '<p class="bc-title" aria-live="polite"><span class="bc-m"></span><span class="bc-y"></span></p>' +
+      '<div class="bc-nav">' +
+        '<button type="button" class="bc-btn" data-dir="-1" aria-label="前の月">←</button>' +
+        '<button type="button" class="bc-btn" data-dir="1" aria-label="次の月">→</button>' +
+      '</div>' +
     '</div>' +
-    '<div class="bc-months">' + month(y1, m1, today) + month(y2, m2, today) + '</div>';
+    '<div class="bc-body"></div>';
 
-  var tabs = root.querySelectorAll('.bc-tab'), months = root.querySelectorAll('.bc-month');
-  months[0].classList.add('is-show');
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      var i = Number(t.dataset.i);
-      tabs.forEach(function (x, j) { x.classList.toggle('is-active', j === i); x.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
-      months.forEach(function (x, j) { x.classList.toggle('is-show', j === i); });
+  var body = root.querySelector('.bc-body'), btns = root.querySelectorAll('.bc-btn');
+  function render() {
+    var dt = new Date(y1, m1 + offset, 1), y = dt.getFullYear(), m = dt.getMonth();
+    root.querySelector('.bc-m').textContent = MONTHS[m];
+    root.querySelector('.bc-y').textContent = y;
+    body.innerHTML = month(y, m, today);
+    btns[0].disabled = offset <= 0;
+    btns[1].disabled = offset >= MAX_AHEAD;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      offset = Math.min(MAX_AHEAD, Math.max(0, offset + Number(b.dataset.dir)));
+      render();
     });
   });
+  render();
 
   // 今日の営業状況（営業日かどうか＋時間帯）
   var badge = document.getElementById('bcal-today');

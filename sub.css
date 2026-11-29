@@ -213,3 +213,7 @@ body.view-eatin .mrow.only-eatin,body.view-eatin .crow.only-eatin{display:flex;}
 
 /* small note in articles: <p class="post-note">※…</p> */
 .post-body .post-note{font-size:12.5px;line-height:1.8;color:var(--green-soft);}
+
+/* catering: text-only price row */
+.ord-price .sv.sm{font-weight:500;color:var(--green-soft);font-size:13px;}
+.ord-price .sv.lead{font-size:17px;font-weight:700;}
