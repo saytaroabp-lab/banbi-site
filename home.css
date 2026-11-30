@@ -8,8 +8,8 @@
   --paper:#FFFFFF;
   --wash:#F1F0EA;           /* tile background */
   --line:rgba(47,90,60,.26);/* thin rules */
-  --f-display:"hwt-aetna-extra-condensed", serif;
-  --f-display-x:"hwt-aetna-double-extra-conde", serif;
+  --f-display:"roca", Georgia, serif;     /* Adobe Fonts：Roca 800（キット lep4hjs） */
+  --f-display-x:"roca", Georgia, serif;
   --f-sans:'Hanken Grotesk', sans-serif;
   --f-jp:'Zen Kaku Gothic New', sans-serif;
   --f-script:'Yellowtail', cursive;
@@ -365,3 +365,30 @@ img{display:block;max-width:100%;}
 .bc-notes li:not(.is-event){grid-template-columns:auto minmax(0,1fr);}
 .bc-notes b{margin-right:0;white-space:nowrap;}
 .bc-evtag{display:inline-block;padding:1px 8px;border-radius:100px;background:#E0A765;color:#2A2A1F;font-family:var(--f-sans);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+
+
+/* ============================================================
+   見出しフォント：Roca（800 / 横幅が広いので Aetna より小さめに）
+   ============================================================ */
+.hero-copy h1,.feat-copy h2,.access-copy h2,.foot-cta,.fs-head,.bcal-copy h2,.hcard .pr{font-weight:800;letter-spacing:-.01em;}
+.hero-copy h1{font-size:clamp(60px,7.8vw,132px);line-height:.98;}
+.fs-head{font-size:clamp(34px,4vw,58px);line-height:1.08;}
+.feat-copy h2{font-size:clamp(34px,4.2vw,60px);line-height:1.08;}
+.access-copy h2{font-size:clamp(34px,4.2vw,60px);line-height:1.08;}
+.bcal-copy h2{font-size:clamp(34px,4.2vw,60px);line-height:1.08;}
+.foot-cta{font-size:clamp(42px,6.6vw,104px);line-height:1.02;}
+@media(max-width:920px){
+  .fs-head,.feat-copy h2,.access-copy h2,.bcal-copy h2{font-size:clamp(32px,8.4vw,48px);}
+}
+@media(max-width:760px){
+  .hero-copy h1{font-size:clamp(40px,12.4vw,64px);line-height:1;}
+  .foot-cta{font-size:clamp(36px,11vw,56px);}
+}
+
+/* nav: Instagram icon (phone only, left of the menu button) */
+.nav-ig{display:none;}
+@media(max-width:760px){
+  .nav-ig{display:grid;place-items:center;width:40px;height:40px;margin-left:auto;margin-right:10px;color:var(--green);}
+  .nav-ig svg{width:22px;height:22px;}
+  .nav-ig:active{opacity:.6;}
+}
