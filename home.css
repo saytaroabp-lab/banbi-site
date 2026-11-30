@@ -354,3 +354,14 @@ img{display:block;max-width:100%;}
 .bc-d{max-width:52px;font-size:16px;}
 @media(max-width:920px){.bcal-main{justify-self:stretch;max-width:none;}}
 @media(max-width:620px){.bc-head .bc-m{font-size:28px;}.bc-d{font-size:14px;}}
+
+/* calendar: event days (EVENTS in calendar.js) */
+.bc-d.is-event{background:#E0A765;color:#2A2A1F;}
+.bc-d.is-event.is-closed{background:var(--green);color:#fff;box-shadow:inset 0 0 0 3px #E0A765;}
+.bc-d.is-event.is-today{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--green);}
+.bc-d.is-event.is-closed.is-today{box-shadow:inset 0 0 0 3px #E0A765,0 0 0 2px var(--paper),0 0 0 4px var(--green);}
+.sw-event{background:#E0A765;}
+.bc-notes li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:0 8px;}
+.bc-notes li:not(.is-event){grid-template-columns:auto minmax(0,1fr);}
+.bc-notes b{margin-right:0;white-space:nowrap;}
+.bc-evtag{display:inline-block;padding:1px 8px;border-radius:100px;background:#E0A765;color:#2A2A1F;font-family:var(--f-sans);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}

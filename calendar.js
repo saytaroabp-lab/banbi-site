@@ -5,15 +5,34 @@
    ・定休日（第1・第3水曜／日曜／祝日）は自動で休みになります。
    ・臨時休業 … CLOSED に「'日付': 'メモ'」を1行ずつ足す
    ・定休日だけど営業する日 … OPEN に同じ形で足す
+   ・イベント出店 … EVENTS に同じ形で足す（日付に印＋下に出店先）
    ・日付は '2026-12-31' の形（半角）。行の最後に , を付ける
    ============================================================ */
 
 const CLOSED = {
   // '2026-12-29': '臨時休業',
+  '2027-01-01': '正月休み',
+  '2027-01-02': '正月休み',
+  '2027-01-03': '正月休み',
+  '2027-01-04': '正月休み',
+  '2027-01-05': '正月休み',
+  '2027-01-06': '正月休み',
 };
 
 const OPEN = {
   // '2026-12-27': '年末営業',
+  '2026-12-24': '10:00〜16:00（オードブル受け渡し〜18:30）',
+  '2026-12-25': '10:00〜16:00（オードブル受け渡し〜18:30）',
+  '2026-12-28': '休日メニューで営業',
+  '2026-12-29': '休日メニューで営業',
+  '2026-12-30': '休日メニューで営業',
+  '2026-12-31': '休日メニューで営業',
+};
+
+// イベント出店（日付に印が付き、カレンダーの下に出店先が出ます）
+// ※その日お店を休む場合は、CLOSED にも同じ日付を書いてください
+const EVENTS = {
+  // '2026-12-12': '〇〇マルシェに出店（鳥取駅前 10:00〜15:00）',
 };
 
 /* ---------------- ここから下はさわらなくてOK ---------------- */
@@ -71,14 +90,30 @@ const HOLIDAYS = [
       var wd = new Date(y, m, d).getDay();
       var cls = 'bc-d' + (s.closed ? ' is-closed' : '') + (s.special ? ' is-special' : '') +
         (key(y, m, d) === today ? ' is-today' : '') + (wd === 0 ? ' is-sun' : '') + (wd === 6 ? ' is-sat' : '');
-      var label = (m + 1) + '月' + d + '日（' + WEEK[wd] + '）' + (s.closed ? ' 休業日' : ' 営業日') + (s.note ? '・' + s.note : '');
-      cells += '<span class="' + cls + '" aria-label="' + esc(label) + '"' + (s.note ? ' title="' + esc(s.note) + '"' : '') + '>' + d + '</span>';
-      if (s.special) notes.push('<li><b>' + (m + 1) + '/' + d + ' ' + WEEK_EN[wd] + '</b>' + esc(s.note) + '</li>');
+      var ev = EVENTS[key(y, m, d)];
+      if (ev !== undefined) cls += ' is-event';
+      var label = (m + 1) + '月' + d + '日（' + WEEK[wd] + '）' + (s.closed ? ' 休業日' : ' 営業日') + (s.note ? '・' + s.note : '') + (ev ? '・イベント出店：' + ev : '');
+      var tip = [s.note, ev].filter(Boolean).join(' / ');
+      cells += '<span class="' + cls + '" aria-label="' + esc(label) + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + d + '</span>';
+      if (s.special) addNote(notes, d, wd, s.note, false);
+      if (ev !== undefined) addNote(notes, d, wd, ev || 'イベント出店', true);
     }
     return '<div class="bc-grid">' +
       WEEK_EN.map(function (w, i) { return '<span class="bc-w' + (i === 0 ? ' is-sun' : '') + (i === 6 ? ' is-sat' : '') + '">' + w + '</span>'; }).join('') +
       cells + '</div>' +
-      (notes.length ? '<ul class="bc-notes">' + notes.join('') + '</ul>' : '');
+      (notes.length ? '<ul class="bc-notes">' + notes.map(function (n) {
+        var when = (m + 1) + '/' + n.d1 + ' ' + WEEK_EN[n.w1] + (n.d2 !== n.d1 ? ' – ' + (m + 1) + '/' + n.d2 + ' ' + WEEK_EN[n.w2] : '');
+        return '<li' + (n.ev ? ' class="is-event"' : '') + '><b>' + when + '</b>' + (n.ev ? '<span class="bc-evtag">Event</span>' : '') + esc(n.text) + '</li>';
+      }).join('') + '</ul>' : '');
+  }
+
+  // 連続した日で同じメモはまとめる（例：12/28 Mon – 12/31 Thu）
+  function addNote(list, d, wd, text, ev) {
+    for (var i = list.length - 1; i >= 0; i--) {
+      var n = list[i];
+      if (n.ev === ev && n.text === text && n.d2 === d - 1) { n.d2 = d; n.w2 = wd; return; }
+    }
+    list.push({ d1: d, d2: d, w1: wd, w2: wd, text: text, ev: ev });
   }
 
   var now = new Date();
