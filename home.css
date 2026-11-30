@@ -392,3 +392,10 @@ img{display:block;max-width:100%;}
   .nav-ig svg{width:22px;height:22px;}
   .nav-ig:active{opacity:.6;}
 }
+
+/* hero: Japanese line under "in town" (width matched by JS) */
+.hero-copy h1 .h1-last{display:inline-block;}
+.hero-tag{display:block;width:max-content;margin-top:.5em;font-family:var(--f-jp);font-weight:700;font-size:clamp(14px,1.6vw,24px);line-height:1.2;letter-spacing:.02em;white-space:nowrap;}
+/* hero headline a bit larger on tablet/phone so the Japanese line stays readable */
+@media(max-width:920px){.hero-copy h1{font-size:clamp(64px,11vw,110px);}}
+@media(max-width:760px){.hero-copy h1{font-size:clamp(44px,15.5vw,74px);line-height:.98;}}

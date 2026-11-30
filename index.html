@@ -99,7 +99,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1>The best<br>burger<br>in town</h1>
+        <h1>The best<br>burger<br><span class="h1-last" id="h1-last">in town</span><span class="hero-tag" id="hero-tag">鳥取市のハンバーガー屋 BANBI（バンビ）</span></h1>
         <a href="menu.html" class="hero-link">メニューを見る <span class="ar">→</span></a>
       </div>
       <div class="hero-pic">
@@ -363,6 +363,19 @@
   const links=document.getElementById('links');
   toggle.addEventListener('click',()=>{links.classList.toggle('open');});
   links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // Hero：日本語の一行を「in town」と同じ幅に合わせる
+  (function(){
+    var last=document.getElementById('h1-last'), tag=document.getElementById('hero-tag');
+    if(!last||!tag)return;
+    function fit(){
+      tag.style.fontSize='100px';
+      var w=last.getBoundingClientRect().width, t=tag.scrollWidth;
+      if(w&&t) tag.style.fontSize=(100*w/t).toFixed(2)+'px';
+    }
+    fit(); window.addEventListener('resize',fit);
+    if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit);}
+  })();
 
   // Menu の横スクロール（← → ボタン）
   (function(){
