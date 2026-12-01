@@ -217,3 +217,29 @@ body.view-eatin .mrow.only-eatin,body.view-eatin .crow.only-eatin{display:flex;}
 /* catering: text-only price row */
 .ord-price .sv.sm{font-weight:500;color:var(--green-soft);font-size:13px;}
 .ord-price .sv.lead{font-size:17px;font-weight:700;}
+
+
+/* ============================================================
+   見出しフォント：Roca（800 / 横幅が広いので小さめに）
+   ============================================================ */
+.phead h1,.mcat-head h2,.callband h2,.ord-copy h2,.callband-num,.ord-price .yen,.step .n,.mrow .pr,.mcard .pr,.crow .pr{font-weight:800;letter-spacing:-.01em;}
+.phead h1{font-size:clamp(64px,10vw,168px);line-height:.95;}
+.mcat-head h2{font-size:clamp(32px,4.2vw,60px);line-height:1.02;}
+.ord-copy h2{font-size:clamp(34px,4.4vw,64px);line-height:1.06;}
+.callband h2{font-size:clamp(32px,4.2vw,60px);line-height:1.04;}
+.callband-num{font-size:clamp(36px,5.2vw,84px);line-height:1;}
+.ord-price .yen{font-size:clamp(36px,4vw,56px);line-height:1;}
+.step .n{font-size:64px;line-height:.95;}
+.mrow .pr{font-size:18px;}
+.mcard .pr{font-size:19px;}
+.crow .pr{font-size:16px;}
+@media(max-width:760px){
+  .phead h1{font-size:clamp(46px,14vw,80px);}
+  .step .n{font-size:52px;}
+}
+
+/* menu prices: same font as the item names (Hanken Grotesk) */
+.mrow .pr,.mcard .pr,.crow .pr{font-family:var(--f-sans),var(--f-jp);font-weight:600;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
+.mrow .pr{font-size:16px;}
+.mcard .pr{font-size:16px;}
+.crow .pr{font-size:14px;}
