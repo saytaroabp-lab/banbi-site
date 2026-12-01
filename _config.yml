@@ -6,6 +6,9 @@ title: Banbi
 timezone: Asia/Tokyo
 lang: ja
 
+# サイトのアドレス（sitemap.xml で使用）
+url: https://banbi-tottori.com
+
 # News記事のURL： news-2026-12-01-xxx.html（トップと同じ階層に作られる）
 permalink: /news-:year-:month-:day-:title:output_ext
 
